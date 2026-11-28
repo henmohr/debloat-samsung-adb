@@ -1,14 +1,20 @@
 # Debloat Samsung Phones with Android Debug Bridge (ADB)
 
-This repository contains a list of [Android Debug Bridge (ADB)](https://developer.android.com/studio/command-line/adb) commands to aggressively bloatware from Samsung Android devices that don't normally display an option to remove them.
+This repository contains a list of [Android Debug Bridge (ADB)](https://developer.android.com/studio/command-line/adb) commands to remove bloatware from Samsung Android devices that don't normally display an option to remove them.
 
+- [commands.txt](./commands.txt) — **safe** list: bloatware only (the Samsung Keyboard is excluded).
+- [risky-commands.txt](./risky-commands.txt) — **risky** package (Samsung Keyboard). ⚠️ Do not run together with the main debloat.
+- [debloat.sh](./debloat.sh) — helper script that runs `commands.txt` via adb (`check` / `dry-run` / `run` / `restore`).
+- [restore-all.sh](./restore-all.sh) — restores everything that was removed, using the debloat log.
 
-Running all commands listed in [commands.txt](./commands.txt) will disable almost all Samsung apps.
-This includes the Galaxy App Store, Samsung Themes, Samsung Dex, Samsung Bixby, Facebook, and more.
-Use at your own risk and read over all commands to make sure you don't take out something you need.
-While these commands cannot harm your device, there may be situations where your phone gets into a crash-loop and the easiest fix is to boot the device into "Recovery Mode" and perform a factory reset.
+Running all commands in [commands.txt](./commands.txt) disables many Samsung apps (Galaxy Store, Themes, Bixby, Facebook, etc.) without removing the Samsung Keyboard.
 
-> ⚠️ Research each package before running the command to disable it. Some apps have hidden dependencies.
+> ⚠️ Research each package before disabling it. Some apps have hidden dependencies.
+>
+> ⚠️ The Samsung Keyboard (`com.samsung.android.honeyboard`) is excluded from the main list and lives
+> in [risky-commands.txt](./risky-commands.txt). Removing it makes the **keyboard disappear** — you
+> can't type, not even on the lock screen. If that happens, restore it with [restore-all.sh](./restore-all.sh)
+> or `pm install-existing --user 0 com.samsung.android.honeyboard`.
 
 ## Instructions
 Search for a Minimal ADB installer : https://xdaforums.com/t/tool-minimal-adb-and-fastboot-2-9-18.2317790/

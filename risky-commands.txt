@@ -1,0 +1,12 @@
+# ⚠️ PACOTE DE RISCO — NÃO rode junto com o debloat principal.
+#
+# Remover o Samsung Keyboard faz o teclado sumir (não aparece para digitar),
+# inclusive na tela de bloqueio. Se isso acontecer, restaure com:
+#
+#   pm install-existing --user 0 com.samsung.android.honeyboard
+#   adb shell ime enable com.samsung.android.honeyboard/.service.HoneyBoardService
+#   adb shell ime set com.samsung.android.honeyboard/.service.HoneyBoardService
+#
+# (ou use ./restore-all.sh, que restaura tudo a partir do log do debloat)
+#
+pm uninstall -k --user 0 com.samsung.android.honeyboard
